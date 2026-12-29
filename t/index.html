@@ -21,11 +21,16 @@ img,svg,canvas{display:block;max-width:100%;-webkit-user-drag:none;-webkit-user-
 h1,h2{font:400 clamp(44px,7.4vw,130px)/1.08 var(--geant);text-transform:uppercase;letter-spacing:-.005em}
 h2 span,h1 .ligne{display:block;white-space:nowrap}
 p{max-width:44ch}
-.bouton{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:26px;font-weight:700;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
-.bouton:active{transform:scale(.95)}
-/* chaque bouton est un ingrédient : la sauce, la pâte, le fromage, l'olive (outils/boutons.py) ; les bouts gardent leur forme, le milieu s'étire */
-.bouton--rouge,.bouton--noir,.bouton--creme,.bouton--clair,.bouton--jaune,.matiere-sauce{background:none;border:0 solid;border-image:var(--b) 0 90 fill/0 28px;padding:0 30px}
-.bouton--rouge,.matiere-sauce{--b:var(--b-sauce);color:var(--creme)}.bouton--noir{--b:var(--b-olive);color:var(--creme)}.bouton--creme,.bouton--clair{--b:var(--b-pate);color:var(--brun)}.bouton--jaune{--b:var(--b-fromage);color:var(--brun)}.bouton--trait{border:2px solid var(--creme)}
+/* les boutons : des tickets de commande, plats, aux bords dentelés ; un seul est un objet, la pelle, et c'est lui qui commande */
+.bouton,.ticket-bord{-webkit-mask:var(--dents);mask:var(--dents);--dents:linear-gradient(#000 0 0) 50% 50%/calc(100% - 11.500px) 100% no-repeat,conic-gradient(from 45deg at 0 50%,#000 90deg,#0000 0) 0 0/6px 12px no-repeat round,conic-gradient(from 225deg at 100% 50%,#000 90deg,#0000 0) 100% 0/6px 12px no-repeat round;font:400 20px/1 var(--geant);letter-spacing:.015em;text-transform:uppercase}
+.bouton{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;white-space:nowrap;transition:transform .3s cubic-bezier(.2,.9,.3,1.5)}.bouton:active,.ticket-bord:active{transform:scale(.94) rotate(-1.2deg)}
+.bouton--noir{background:var(--brun);color:var(--creme)}.bouton--creme{background:var(--creme);color:var(--brun)}.bouton--clair{background:#fff;color:var(--brun)}.bouton--jaune{background:var(--jaune);color:var(--brun)}.bouton--rouge,.ticket-bord{background:var(--rouge);color:var(--creme)}.bouton--trait{background:#fff3e82e;color:var(--creme)}
+/* Commander : une vraie pelle à pizza ; le mot est marqué au fer sur le manche, la pizza saute quand on appuie. Tout suit --l. Le plateau : centre à 82,4 % de la longueur, rayon 18,3 % */
+.pelle{--l:236px;position:relative;display:block;flex:none;width:var(--l);height:calc(var(--l)*.366);transition:rotate .35s cubic-bezier(.2,.9,.3,1.6);transform-origin:10% 50%}.pelle[hidden]{display:none}.pelle>img{position:absolute;max-width:none}.pelle__bois{inset:0;width:100%;height:100%}
+.pelle__pizza{width:calc(var(--l)*.315);height:calc(var(--l)*.315);left:calc(var(--l)*.6665);top:calc(var(--l)*.0255);animation:pelle-saute 7s 2s infinite}.pelle span{position:absolute;left:7%;width:56%;top:0;height:100%;display:grid;place-items:center;font:400 calc(var(--l)*.088)/1 var(--geant);letter-spacing:.03em;text-transform:uppercase;color:#5B2C10;mix-blend-mode:multiply}
+.pelle:active{rotate:-7deg}.pelle:active .pelle__pizza{animation:pelle-lance .55s cubic-bezier(.3,.8,.4,1)}
+@keyframes pelle-saute{0%,8%,100%{transform:none}2.500%{transform:translateY(-22%) scale(1.1) rotate(110deg)}5%{transform:translateY(0) scale(1.03,.97) rotate(180deg)}7.900%{transform:rotate(180deg)}}@keyframes pelle-lance{40%{transform:translateY(-55%) scale(1.22) rotate(200deg)}100%{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.pelle__pizza{animation:none}}
 .rang{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
 .monte span{clip-path:inset(0 -5% 100% -5%);transform:translateY(34%);transition:clip-path .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}.monte span+span{transition-delay:.09s}.monte.vu span{clip-path:inset(-10% -5% -10% -5%);transform:none}
@@ -39,7 +44,7 @@ p{max-width:44ch}
 .faits{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.fait{height:48px;padding:0 18px;border-radius:24px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:clamp(14px,1.1vw,17px);white-space:nowrap}
 /* chaque promesse est faite de sa matière : la vraie pâte, le vrai drapeau, le mot en arabe */
 .fait--pate,.fait--france{background:var(--m) 50% 50%/cover}.fait--pate{padding:0 26px}.fait--france{padding:0 46px;background-size:175% auto}.fait--halal{background:var(--vert);color:var(--creme)}.fait--halal svg{height:30px;fill:currentColor;translate:0 -1px}
-@media(max-width:760px){:root{--r:22px;--onglets:calc(88px + env(safe-area-inset-bottom,0px));--rond:var(--onglets)}body{padding-bottom:var(--onglets)}html{font-size:16px}h1,h2{font-size:min(13.2vw,64px)}.rail button{padding:0 13px;font-size:14px}}
+@media(max-width:760px){.rang{gap:10px}.rang .bouton{padding:0 21px;font-size:19px}:root{--r:22px;--onglets:calc(88px + env(safe-area-inset-bottom,0px));--rond:var(--onglets)}body{padding-bottom:var(--onglets)}html{font-size:16px}h1,h2{font-size:min(13.2vw,64px)}.rail button{padding:0 13px;font-size:14px}}
 /* les matières flottent, sans bulle : l'image, son nom dessous */
 .matieres{display:flex;gap:clamp(18px,2.2vw,38px);align-items:flex-end}.matieres li{text-align:center}.matieres img{width:clamp(74px,7.6vw,122px);aspect-ratio:1;object-fit:contain;margin:0 auto 8px;animation:flotte 5.2s ease-in-out infinite alternate}.matieres li:nth-child(2) img{animation-duration:6.4s;animation-delay:-2.1s}.matieres li:nth-child(3) img{animation-duration:4.6s;animation-delay:-3.3s}.matieres span{display:block;font-size:16px;font-weight:700}
 @keyframes flotte{from{transform:translateY(5px) rotate(-7deg)}to{transform:translateY(-9px) rotate(9deg)}}
