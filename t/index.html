@@ -37,12 +37,10 @@ p{max-width:44ch}em{font-style:normal}
 .bouton--noir{--f:var(--brun);--plaque:var(--email-c);color:var(--creme)}.bouton--jaune{--f:var(--jaune)}.bouton--rouge{--f:var(--rouge);--plaque:var(--email-c);color:var(--creme)}
 /* le basilic : une vraie feuille, la longue pour les longs mots ; le texte reste dans la chair, jamais sur la tige ni la pointe */
 .feuillage{position:relative;isolation:isolate;height:var(--principal);min-width:calc(var(--principal)*3.5);padding:0 44px 0 48px;color:#FFF9EE;background:center/100% 100% no-repeat;background-image:var(--basilic)}.feuillage--long{min-width:calc(var(--principal)*5.4);background-image:var(--basilic-long)}.feuillage--plein{width:100%;background-image:var(--basilic-long)}
-/* Commander : une vraie pelle à pizza ; le mot est marqué au fer sur le manche, loin de ses bords, la pizza saute quand on appuie. Tout suit --l. Le plateau : centre à 82,7 % de la longueur, rayon 17,3 % */
+/* Commander : une vraie pelle à pizza ; le mot est marqué au fer sur le manche, loin de ses bords, la pizza saute une fois quand la souris arrive, ou au toucher (entete.js). Tout suit --l. Le plateau : centre à 82,7 % de la longueur, rayon 17,3 % */
 .pelle{--l:calc(var(--principal)*4);position:relative;display:block;flex:none;width:var(--l);height:calc(var(--l)*.347);transition:rotate .35s cubic-bezier(.2,.9,.3,1.6);transform-origin:10% 50%}.pelle[hidden]{display:none}.pelle>img{position:absolute;max-width:none}.pelle__bois{inset:0;width:100%;height:100%}
-.pelle__pizza{width:calc(var(--l)*.3);height:calc(var(--l)*.3);left:calc(var(--l)*.677);top:calc(var(--l)*.0235);animation:pelle-saute 7s 2s infinite}.pelle span{position:absolute;left:8.500%;width:57%;top:0;height:100%;display:grid;place-items:center;font:400 calc(var(--l)*.083)/1 var(--geant);letter-spacing:.04em;color:#3A1605;mix-blend-mode:multiply}
-.pelle:active{rotate:-7deg}.pelle:active .pelle__pizza{animation:pelle-lance .55s cubic-bezier(.3,.8,.4,1)}
-@keyframes pelle-saute{0%,8%,100%{transform:none}2.500%{transform:translateY(-22%) scale(1.1) rotate(110deg)}5%{transform:translateY(0) scale(1.03,.97) rotate(180deg)}7.900%{transform:rotate(180deg)}}@keyframes pelle-lance{40%{transform:translateY(-55%) scale(1.22) rotate(200deg)}100%{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.pelle__pizza{animation:none}}
+.pelle__pizza{width:calc(var(--l)*.3);height:calc(var(--l)*.3);left:calc(var(--l)*.677);top:calc(var(--l)*.0235)}.pelle span{position:absolute;left:8.500%;width:57%;top:0;height:100%;display:grid;place-items:center;font:400 calc(var(--l)*.083)/1 var(--geant);letter-spacing:.04em;color:#3A1605;mix-blend-mode:multiply}
+.pelle:active{rotate:-7deg}
 .rang{display:flex;flex-wrap:wrap;align-items:center;gap:var(--serre);margin-top:var(--air)}
 /* deux boutons vont toujours ensemble : au téléphone, une seule ligne, d'un bord à l'autre */
 @media(max-width:760px){.rang--duo{display:grid;grid-template-columns:auto 1fr;align-items:center}.rang--duo>*{min-width:0}.rang--duo .bouton{padding:0 15px}.rang--duo .feuillage{padding:0 34px 0 40px}}
