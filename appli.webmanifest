@@ -1,0 +1,30 @@
+{
+ "name": "Gusto Pizz'",
+ "short_name": "Gusto Pizz'",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#D3161F",
+ "theme_color": "#1B0E0A",
+ "lang": "fr",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
