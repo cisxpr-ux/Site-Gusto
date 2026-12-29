@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-version="05f90db47887">
+<html lang="fr" data-version="99f7a0e92e68">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -110,7 +110,7 @@ html:has(.attend){background:var(--rouge);overflow:hidden}
 .pret .heros em{transform:none}
 .fil{position:absolute;inset:0;width:100%;height:100%}.fil path{fill:none;stroke:var(--jaune);stroke-width:13;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}.pret .fil path{transition:stroke-dashoffset 2.6s .3s cubic-bezier(.5,.1,.2,1);stroke-dashoffset:0}
 .heros__adresse{position:absolute;left:var(--x);bottom:5vh;}.heros__adresse b,.heros__adresse span{display:block}.heros__adresse span{color:#7A5A4C}
-.etoile{position:absolute;width:clamp(104px,10.6vw,168px);aspect-ratio:1;display:grid;place-items:center;text-align:center;font:400 var(--mot)/1.08 var(--geant);scale:0;transition:scale .7s 1s cubic-bezier(.2,1.5,.4,1)}.pret .etoile{scale:1}
+.etoile{--e:clamp(104px,10.6vw,168px);position:absolute;width:var(--e);aspect-ratio:1;display:grid;place-items:center;text-align:center;font:400 calc(var(--e)*.16)/1.1 var(--geant);scale:0;transition:scale .7s 1s cubic-bezier(.2,1.5,.4,1)}.pret .etoile{scale:1}
 .etoile svg{position:absolute;inset:0;animation:tourne 26s linear infinite}.etoile span{position:relative;transform:rotate(-8deg)}
 .etoile--jaune{left:21%;bottom:12vh}.etoile--jaune path{fill:var(--jaune)}.etoile--rouge{right:20%;bottom:15vh;color:var(--creme)}.etoile--rouge path{fill:var(--rouge)}.etoile--rouge span{transform:rotate(7deg)}
 @keyframes tourne{to{transform:rotate(360deg)}}
@@ -129,7 +129,7 @@ html:has(.attend){background:var(--rouge);overflow:hidden}
 @media(max-width:760px){
   .fil{display:none}
   .heros h1{inset:calc(31.6vw + 1vh) 0 auto;font-size:17.2vw}.heros .ligne:first-child{font-size:.82em}
-  .heros__adresse{bottom:3vh}.etoile{width:min(108px,29vw)}.etoile--jaune{left:4%;bottom:14.5vh}.etoile--rouge{right:4%;bottom:26vh}
+  .heros__adresse{bottom:3vh}.etoile{--e:min(124px,30vw)}.etoile--jaune{left:4%;bottom:14.5vh}.etoile--rouge{right:4%;bottom:26vh}
   .roue .panneau b{padding-bottom:50vh}.fleche{top:47%;left:12px}.fleche--d{left:auto;right:12px}
   .roue__nom{bottom:calc(6vh + 80px);right:var(--x);max-width:none}.roue__nom span{white-space:normal}.roue__prix{left:var(--x);bottom:5.500vh;justify-content:space-between}.roue__prix .feuillage{min-width:0;width:47vw;margin-right:-6px}
   .mot{left:var(--x);right:var(--x);top:7vh;transform:none}.mot .faits{margin-top:16px;justify-content:space-between}.fait{gap:6px}.fait i{--o:23vw}
@@ -400,7 +400,7 @@ html:has(.attend){background:var(--rouge);overflow:hidden}
 .onglets__capsule{flex:1;min-width:0;height:62px;padding:6px;border-radius:31px;display:flex;gap:2px;background:#1b0e0af0;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
 .onglets__capsule a{flex:1 1 0;min-width:38px;height:50px;border-radius:25px;display:flex;align-items:center;justify-content:center;color:#E6CBBB;transition:flex .45s cubic-bezier(.2,.9,.25,1),background .3s,color .3s,scale .2s}.onglets__capsule a:active{scale:.92}
 /* de vrais autocollants ; celui de l'onglet ouvert se décolle un peu */
-.onglets__capsule img{width:36px;height:36px;object-fit:contain;flex:none;transition:transform .45s cubic-bezier(.2,.9,.3,1.6)}.onglets__capsule a[aria-current=true] img{transform:rotate(-7deg) scale(1.06)}.onglets__capsule span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .45s cubic-bezier(.2,.9,.25,1),opacity .25s,margin .45s}
+.onglets__capsule img{width:36px;height:36px;object-fit:contain;flex:none;transition:transform .45s cubic-bezier(.2,.9,.3,1.6)}.onglets__capsule a[aria-current=true] img{transform:rotate(-7deg) scale(1.06)}.onglets .onglets__capsule span{font-size:min(4.300vw,16px)}.onglets__capsule span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .45s cubic-bezier(.2,.9,.25,1),opacity .25s,margin .45s}
 .onglets__capsule a[aria-current=true]{flex:0 0 116px;background:var(--jaune);color:var(--brun)}.onglets__capsule a[aria-current=true] span{max-width:80px;opacity:1;margin-left:6px}
 .onglets__pizza{position:relative;flex:none;width:84px;height:84px;margin-top:-14px;transition:scale .25s cubic-bezier(.2,.9,.3,1.4)}.onglets__pizza:active{scale:.9}.onglets__pizza svg{position:absolute;inset:0;width:100%;height:100%}.onglets__pizza g{transform-origin:42px 42px;animation:onglets-tourne 16s linear infinite}@keyframes onglets-tourne{to{transform:rotate(360deg)}}
 /* le mot tourne entre la pizza (rayon 22) et le chant du bois (rayon 38 à 42) : il s'arrête à 34, il ne touche ni l'un ni l'autre */
@@ -408,8 +408,6 @@ html:has(.attend){background:var(--rouge);overflow:hidden}
 .onglets__pizza b{position:absolute;top:-9px;right:-8px;width:32px;height:32px;display:grid;place-items:center}.onglets__pizza b>*{grid-area:1/1}.onglets__pizza b img{position:static;width:32px;height:32px}.onglets__pizza b i{font:400 13px/1 var(--geant);color:#FFF9EE}.onglets__pizza b[hidden]{display:none}}
 @media(prefers-reduced-motion:reduce){.onglets__pizza g{animation:none}}
 @media(max-width:350px){.onglets__capsule a{min-width:30px}.onglets__capsule img{width:28px;height:28px}.onglets__capsule a[aria-current=true]{flex-basis:98px}.onglets__capsule a[aria-current=true] span{margin-left:4px}}
-
-@media(max-width:350px){.onglets__capsule span{font-size:14px}}
 /* la fiche d'une pizza : elle monte du bas, à sa couleur */
 .fiche{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:92dvh;border:0;border-radius:30px 30px 0 0;padding:0 var(--x);overflow:hidden auto;overscroll-behavior:contain;outline:none;background:var(--f);color:var(--e);translate:0 100%;transition:translate .45s cubic-bezier(.2,.9,.25,1),transform .3s,display .45s allow-discrete,overlay .45s allow-discrete}.fiche[open]{translate:0 0}@starting-style{.fiche[open]{translate:0 100%}}.fiche::backdrop{background:#1b0e0a99}
 .fiche__haut{padding:12px 0 18px}.fiche__haut::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:currentColor;opacity:.35;margin:0 auto}.fiche__haut img{width:min(66vw,38dvh);margin:18px auto 0;animation:sert .9s cubic-bezier(.2,.8,.2,1)}@keyframes sert{from{rotate:-140deg;scale:.6}}
