@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-version="2ba3f2651ff6">
+<html lang="fr" data-version="a951c65dfbd1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -219,7 +219,8 @@ html:has(.attend){background:var(--rouge);overflow:hidden}
 /* à gauche, on choisit ; à droite, ce qu'il y a dedans */
 .desserts__nom{position:absolute;left:var(--x);bottom:calc(var(--bas) + clamp(96px,10vw,160px));font:400 min(4vw,9vh)/1.1 var(--geant);text-transform:uppercase}.desserts__mat{position:absolute;right:var(--x);bottom:var(--bas)}
 .vignettes{position:absolute;left:var(--x);bottom:var(--bas);display:flex;gap:clamp(10px,1.8vw,30px);align-items:flex-end}.vignettes button{width:clamp(74px,7.4vw,118px);opacity:.5;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.9,.3,1),opacity .4s}.vignettes button[aria-pressed=true]{transform:scale(1.2);opacity:1}.vignettes img{width:150%;max-width:none;margin:-38% -25% -24%}
-@media(max-width:760px){.desserts__cadre{--bas:calc(var(--onglets) + 22px);min-height:560px;height:calc(100svh - 6px)}.panneaux .panneau b{padding-bottom:35vh}.desserts__nom{bottom:auto;top:14vh;left:0;right:0;text-align:center;font-size:13vw}.desserts__mat{bottom:calc(var(--bas) + 2vw + 13vh);left:0;right:0}.desserts .matieres{justify-content:center}.desserts .matieres img{width:13vw;margin-bottom:4px}.plateau{top:calc(14vh + 17vw);bottom:calc(var(--bas) + 23vw + 13vh);left:2vw;right:2vw}#jus{height:calc(var(--onglets) + 28vh)}.vignettes{bottom:var(--bas);left:50%;translate:-50% 0;gap:7vw}.vignettes button{width:19vw}.vignettes button[aria-pressed=true]{transform:scale(1.3)}}
+/* au téléphone, tout s'empile depuis le bas, à la taille des vignettes et non à celle de l'écran : la choisie fait 21vw de haut, 20px d'air, puis les ingrédients et leur nom, 14px d'air, puis la planche */
+@media(max-width:760px){.desserts__cadre{--bas:calc(var(--onglets) + 22px);min-height:560px;height:calc(100svh - 6px)}.panneaux .panneau b{padding-bottom:35vh}.desserts__nom{bottom:auto;top:14vh;left:0;right:0;text-align:center;font-size:13vw}.desserts__mat{bottom:calc(var(--bas) + 21vw + 20px);left:0;right:0}.desserts .matieres{justify-content:center}.desserts .matieres img{width:13vw;margin-bottom:4px}.plateau{top:calc(14vh + 17vw);bottom:calc(var(--bas) + 34vw + 50px);left:2vw;right:2vw}#jus{height:calc(var(--onglets) + 28vh)}.vignettes{bottom:var(--bas);left:50%;translate:-50% 0;gap:7vw}.vignettes button{width:17vw}.vignettes button[aria-pressed=true]{transform:scale(1.3)}}
 /* les avis : la nappe à carreaux, la note dans un couvercle de carton, chaque avis sur un bon de commande de cuisine */
 .avis{background:#FFF3E8 var(--nappe) 50% 0/clamp(360px,34vw,560px);padding:var(--zone) 0;display:grid;grid-template-columns:clamp(280px,26vw,400px) minmax(0,1fr);gap:0 34px;align-items:center;padding-left:var(--x);--plein:#E08A00;--creux:#1b0e0a26}
 .google{width:28px;height:28px;flex:none}.etoiles{width:128px;flex:none}
