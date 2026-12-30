@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-version="960071871bc2">
+<html lang="fr" data-version="32bf8819032b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -156,7 +156,7 @@ html:has(.attend){background:var(--rouge);overflow:hidden}
 @media(max-width:760px){.offres img{object-position:58% 50%;transform-origin:50% 34%}.offres__cadre::after{background:linear-gradient(0deg,#1b0e0a 30%,#1b0e0ae0 60%,#1b0e0a00 88%)}.offres__mots{bottom:calc(110px + var(--rond))}.offre__cm{font-size:42vw}}
 /* la carte */
 .carte{padding:var(--zone) var(--x);position:relative;isolation:isolate;background:var(--creme);--sur:var(--brun)}
-.grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}
+.grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(40px,3.2vw,56px) clamp(28px,2.4vw,42px)} /* le prix et la pizza dépassent : l'écart se compte entre eux, pas entre les plaques */
 /* la carte est mordue par sa pizza : la part de la plaque où elle se pose est retirée, et la pizza dépasse en haut à gauche. En bas à droite, le prix la mord pareil. L'angle du « + » a le même centre que lui. --d la pizza, --o ce qui dépasse, --g l'air autour d'elle, --m le prix, --mc et --my son centre depuis le coin, --fin où la plaque s'arrête à droite */
 .plat{--d:clamp(150px,14vw,250px);--o:calc(var(--d)*.27);--g:9px;--p:clamp(18px,1.6vw,26px);--r:calc(var(--d)/2 + var(--g));--x0:calc(var(--d)*.46);--y0:calc(var(--d)/2 - var(--o));--m:clamp(96px,7.6vw,136px);--mc:calc(var(--m)*.45);--my:calc(var(--m)*.36);--fin:0px;position:relative;isolation:isolate;margin-top:var(--o);color:var(--e);padding:calc(var(--d) - var(--o) + var(--g) + 8px) var(--p) calc(var(--m)*.86 + 10px);display:flex;flex-direction:column}
 .plat[hidden]{display:none}
@@ -166,7 +166,7 @@ html:has(.attend){background:var(--rouge);overflow:hidden}
 .plat__photo{position:absolute;left:calc(var(--x0) - var(--d)/2);top:calc(var(--o)*-1);width:var(--d);aspect-ratio:1;border-radius:50%;transition:rotate 1.5s cubic-bezier(.3,.7,.2,1)}
 @media(hover:hover){.plat__photo:hover{rotate:360deg}}
 @media(hover:none) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.plat__photo{animation:roule linear both;animation-timeline:view()}}}@keyframes roule{from{rotate:-70deg}to{rotate:70deg}}
-.plat h3{white-space:nowrap;font-size:clamp(24px,2.05vw,40px)}
+.plat h3{white-space:nowrap;font-size:clamp(24px,1.95vw,40px)}
 .plat ul{margin-top:8px}.plat li{display:flex;align-items:center;justify-content:space-between;height:39px;white-space:nowrap;letter-spacing:0}.plat li img{width:36px;height:36px;object-fit:contain}
 /* combien on en a pris : une mini pizza au milieu de la grande */
 .nombre{--n:calc(var(--d)*.42);position:absolute;left:calc(var(--x0) - var(--n)/2);top:calc(var(--y0) - var(--n)/2);width:var(--n);height:var(--n);display:grid;place-items:center;pointer-events:none;will-change:transform}.nombre img{width:100%;height:100%}.nombre b{font:400 calc(var(--n)*.42)/1 var(--geant);color:#FFF9EE}
@@ -192,8 +192,8 @@ html:has(.attend){background:var(--rouge);overflow:hidden}
 .tete .languette{top:calc(var(--bandeau) + 52px)} /* l'en-tête est là : les catégories lui laissent sa place */
 .bases button{flex:none;height:52px;padding:0 20px 0 6px;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}.bases i{position:static;order:-1;mask:none;overflow:visible}.bases img{position:static;display:block;width:40px;height:40px;object-fit:contain}.bases button[aria-pressed=true] img{transform:rotate(50deg)}.bases small{display:none}
 /* une pizza par ligne, la carte couchée : à gauche son nom et ce qu'il y a dedans, à droite la pizza, et le prix dessous */
-.grille{grid-template-columns:1fr;gap:18px}.plat{--p:16px;--d:min(35vw,220px);--o:calc(var(--d)*.2);--g:6px;--fin:calc(var(--d)*.24);--x0:calc(100% - var(--d)*.46);--xm:calc(100% + var(--fin) - var(--d)*.46);--m:min(25vw,150px);--mc:calc(var(--d)*.46);min-height:calc(var(--d) - var(--o) + var(--m)*.86 + 16px);padding:16px calc(var(--d)*.95 + var(--g) + 10px) 16px var(--p)}.plat,.plus{--b:42px}
-.plat h3{font-size:min(6vw,34px)}.plat ul{margin-top:6px}.plat li{height:31px;font-size:min(4.2vw,20px)}.plat li img{width:24px;height:24px}}
+.grille{grid-template-columns:minmax(0,1fr);gap:36px}.plat{--p:16px;--d:min(34vw,220px);--o:calc(var(--d)*.2);--g:6px;--fin:calc(var(--d)*.24);--x0:calc(100% - var(--d)*.46);--xm:calc(100% + var(--fin) - var(--d)*.46);--m:min(25vw,150px);--mc:calc(var(--d)*.46);min-height:calc(var(--d) - var(--o) + var(--m)*.86 + 16px);padding:16px calc(var(--d)*.96 + var(--g) + 6px) 16px var(--p)}.plat,.plus{--b:42px}
+.plat h3{font-size:min(5.75vw,34px)}.plat ul{margin-top:6px}.plat li{height:31px;font-size:min(4.2vw,20px)}.plat li img{width:24px;height:24px}}
 /* le duo : deux moitiés, deux couleurs ; la coupe entre les deux est un filet de crème : le drapeau italien */
 .duo{position:relative;background:var(--rouge);display:grid;grid-template-columns:1fr 1fr;padding:var(--zone) 0;color:var(--creme);overflow:hidden}
 .duo svg.duo__coupe{position:absolute;inset:0;width:100%;height:100%}.duo__coupe path:first-child{fill:var(--vert)}.duo__coupe path+path{fill:none;stroke:var(--creme);stroke-width:26;vector-effect:non-scaling-stroke}.duo__coupe--tel{display:none}
