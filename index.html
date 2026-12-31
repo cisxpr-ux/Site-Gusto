@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-version="6fbdeef001e5">
+<html lang="fr" data-version="905a626c6ccd">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -203,14 +203,17 @@ html:has(.attend){background:var(--rouge);overflow:hidden}
 .plat h3{font-size:min(5.75vw,34px)}.plat ul{margin:6px 6px 0 0}.plat li{height:31px;font-size:min(4.2vw,20px)}.plat li img{width:24px;height:24px}}
 /* le duo : deux moitiés, deux couleurs ; la coupe entre les deux est un filet de crème : le drapeau italien */
 .duo{position:relative;background:var(--rouge);display:grid;grid-template-columns:1fr 1fr;padding:var(--zone) 0;color:var(--creme);overflow:hidden}
-.duo svg.duo__coupe{position:absolute;inset:0;width:100%;height:100%}.duo__coupe path:first-child{fill:var(--vert)}.duo__coupe path+path{fill:none;stroke:var(--creme);stroke-width:26;vector-effect:non-scaling-stroke}.duo__coupe--tel{display:none}
+.duo svg.duo__coupe{position:absolute;inset:0;width:100%;height:100%}.duo__coupe path:first-child{fill:var(--vert)}.duo__coupe path+path{fill:none;stroke:var(--creme);stroke-width:26;vector-effect:non-scaling-stroke}.duo__vague{display:none}
 .duo__cote{position:relative;display:grid;justify-items:center;gap:18px;padding:0 var(--x)}
 /* la pizza se fait rouler du doigt ; de haut en bas, la page défile */
 .duo__p{position:relative;width:min(24vw,40vh);aspect-ratio:1;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.duo__p:active{cursor:grabbing}.duo__p img{position:absolute;inset:0;width:100%;pointer-events:none}
 .tireur{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;height:var(--second);width:min(340px,100%);--f:#0F5A30;--plaque:var(--email-c);font:400 var(--mot)/1 var(--geant);text-align:center}.duo__cote--moi .tireur{--f:#A00E16}.tireur button{height:var(--second);display:grid;place-items:center}
 .duo__fin{position:relative;grid-column:1/-1;display:grid;justify-items:center;margin-top:var(--air)}
 .duo h2{font-size:min(var(--titre),5.3vw)}
-@media(max-width:760px){.duo h2{font-size:var(--titre)}.duo{grid-template-columns:1fr;padding:calc(var(--zone) + 40px) 0 var(--zone);gap:calc(13vh + 20px)}.duo__coupe{display:none}.duo svg.duo__coupe--tel{display:block}.duo__p{width:66vw}.duo__cote{gap:20px}.duo__fin{margin-top:-6vh}}
+@media(max-width:1000px){.tireur{width:min(340px,84%)}} /* loin de la coupe */
+/* au téléphone, chaque moitié porte sa couleur. La vague est attachée au bas de la zone verte : elle la suit, quoi qu'il y ait dedans */
+@media(max-width:760px){.duo h2{font-size:var(--titre)}.duo{--creux:clamp(64px,15vw,110px);grid-template-columns:1fr;padding:0 0 var(--zone)}.duo svg.duo__coupe{display:none}.duo__p{width:66vw}.tireur{width:min(340px,100%)}.duo__cote{gap:20px}.duo__cote--toi{background:var(--vert);padding-top:calc(var(--zone) + 40px);padding-bottom:36px}.duo__cote--moi{padding-top:calc(var(--creux) + 46px)}
+.duo__vague{display:block;position:absolute;left:0;top:calc(100% - 1px);width:100%;height:var(--creux);overflow:visible}.duo__vague path{fill:var(--vert)}.duo__vague path+path{fill:none;stroke:var(--creme);stroke-width:26;vector-effect:non-scaling-stroke}}
 /* les boissons : la pâte couvre la zone, la première canette la crève ; puis la croûte s'ouvre en une grande pizza qui les porte toutes. Le haut prend la couleur de celle du centre, les mots sont écrits sur la pâte dorée */
 .boissons{--haut:clamp(380px,60vh,680px);position:relative;overflow:hidden;padding:var(--zone) 0;color:var(--encre);transition:color .3s .15s;user-select:none;-webkit-user-select:none}
 .boissons>*{position:relative}.boissons h2{padding:0 var(--x);z-index:5;width:max-content}.boissons.couverte{color:var(--brun);transition:none}
@@ -430,8 +433,7 @@ html:has(.attend){background:var(--rouge);overflow:hidden}
 <div class="lisiere" data-fond="s-fromage" aria-hidden="true"></div>
 <section class="duo" id="duo">
   <svg class="duo__coupe" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H530C470 170 470 310 500 470S540 760 480 1000H0Z"/><path d="M530 -10C470 170 470 310 500 470S540 760 480 1010"/></svg>
-  <svg class="duo__coupe duo__coupe--tel" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1000V456C830 446 660 466 500 478S170 502 0 488Z"/><path d="M1010 456C830 446 660 466 500 478S170 502 -10 488"/></svg>
-  <div class="duo__cote duo__cote--toi"><h2 class="monte"><span>Une pour toi.</span></h2><div class="duo__p"></div><div class="tireur" data-cote="0"></div></div>
+  <div class="duo__cote duo__cote--toi"><h2 class="monte"><span>Une pour toi.</span></h2><div class="duo__p"></div><div class="tireur" data-cote="0"></div><svg class="duo__vague" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 -4H1000V22C830 2 660 34 500 54S170 98 0 78Z"/><path d="M1010 22C830 2 660 34 500 54S170 98 -10 78"/></svg></div>
   <div class="duo__cote duo__cote--moi"><h2 class="monte"><span>Une pour moi.</span></h2><div class="duo__p"></div><div class="tireur" data-cote="1"></div></div>
   
 </section>
