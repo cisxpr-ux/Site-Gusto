@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-version="40fbf9bc7a85">
+<html lang="fr" data-version="bb7edf9da8da">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -319,8 +319,8 @@ html:has(.attend){background:var(--rouge);overflow:hidden}
 .part__levee{transition:transform .55s cubic-bezier(.2,1.45,.35,1)}.leve .part__levee{transform:translate(calc(var(--d)/2*var(--x)*.17),calc(var(--d)/2*var(--y)*-.17))}.part__levee i{background:var(--geante) 0 0/100% 100%}.part__levee svg:not(.icone){position:absolute;left:-14%;bottom:0;width:128%;max-width:none;overflow:visible;pointer-events:none}
 /* la tranche : la mie crème et son liseré grillé, visibles seulement quand la part est sortie. Les deux parts du bord glissent sur le carton, sans monter */
 .part__mie{fill:#F7E3B4}.part__croute{fill:#C98A45}.part__mie,.part__croute{opacity:0;transition:opacity .15s}.leve :is(.part__mie,.part__croute){opacity:1}.part--rive.leve .part__levee{transform:translateX(calc(var(--d)/2*var(--x)*.13))}
-/* sa pastille : une boule de pâte blanche ; levée, elle se retourne et devient l'icône de l'application, à la même taille */
-.part__pastille{position:absolute;left:calc(50% + var(--x)*32.500%);top:calc(100% - var(--y)*65%);width:calc(var(--d)*.088);aspect-ratio:1;translate:-50% -50%;display:grid;place-items:center;color:var(--brun);-webkit-tap-highlight-color:transparent}.part__pastille>*,.part__pastille::before{grid-area:1/1}.part__pastille::before{content:"";width:100%;height:100%;background:var(--boule-pate) 50%/contain no-repeat}.part__pastille .icone{width:46%;height:46%}
+/* sa pastille : une boule de pâte blanche ; levée, elle se retourne et devient l'icône de l'application, à la même taille. Entière dans sa tranche, avec de l'air jusqu'aux deux coupes : outils/tranches.py le mesure */
+.part__pastille{position:absolute;left:calc(50% + var(--x)*35.500%);top:calc(100% - var(--y)*71%);width:calc(var(--d)*.088);aspect-ratio:1;translate:-50% -50%;display:grid;place-items:center;color:var(--brun);-webkit-tap-highlight-color:transparent}.part__pastille>*,.part__pastille::before{grid-area:1/1}.part__pastille::before{content:"";width:100%;height:100%;background:var(--boule-pate) 50%/contain no-repeat}.part__pastille .icone{width:46%;height:46%}
 .part__levee .part__pastille .appli{position:static;left:auto;width:100%;height:100%;overflow:visible;opacity:0;transform:scale(.5) rotate(-28deg)}.part__pastille::before,.part__pastille>*{transition:transform .45s cubic-bezier(.2,1.5,.35,1),opacity .16s}
 .leve .part__pastille{pointer-events:auto}.leve .part__pastille::before,.leve .part__pastille .icone{opacity:0;transform:scale(.6)}.part.leve .part__levee .part__pastille .appli{opacity:1;transform:none}
 .part__nom text{font:400 34px var(--geant);fill:var(--creme);stroke:#FFF3E800;stroke-width:11;stroke-linejoin:round;paint-order:stroke;text-anchor:middle;transition:fill .25s,stroke .25s}.leve .part__nom{pointer-events:all;cursor:pointer}.leve .part__nom text{fill:var(--marque);stroke:var(--contour,var(--creme))}
@@ -335,7 +335,7 @@ html:has(.attend){background:var(--rouge);overflow:hidden}
 .la .pied__geant{transition:transform .6s cubic-bezier(.2,1.6,.4,1) .34s,opacity .15s .34s}.pied__scene:not(.la) .pied__geant{transform:scale(1.7) rotate(-7deg);opacity:0}
 .la .part__nom text{transition:opacity .4s .75s}.pied__scene:not(.la) .part__nom text{opacity:0}}
 @media(min-width:761px) and (max-width:1000px){.pied__carton{padding:0 var(--pelle)}}
-@media(max-width:760px){.pied{--d:min(85vw,520px);--sol:calc(var(--onglets) + 136px)}.pied__scene{padding-top:calc(4vh + 92px)}.pied__geant{width:calc(100vw - 2*var(--x))}.pied__pizza{margin-top:calc(var(--d)*.22)}.part__pastille{width:calc(var(--d)*.12);left:calc(50% + var(--x)*34%);top:calc(100% - var(--y)*68%)}.part__nom text{font-size:39px}.part--rive.leve .part__levee{transform:translateX(calc(var(--d)/2*var(--x)*.05))}.part--rive .part__pastille{margin-top:-9px}.pied p{font-size:min(3.7vw,16px)}.pied .pied__credit{font-size:min(3.1vw,12.5px)}.pied__carton{padding-bottom:var(--onglets)}}
+@media(max-width:760px){.pied{--d:min(85vw,520px);--sol:calc(var(--onglets) + 136px)}.pied__scene{padding-top:calc(4vh + 92px)}.pied__geant{width:calc(100vw - 2*var(--x))}.pied__pizza{margin-top:calc(var(--d)*.22)}.part__pastille{width:calc(var(--d)*.108);left:calc(50% + var(--x)*36%);top:calc(100% - var(--y)*72%)}.part__nom text{font-size:39px}.part--rive.leve .part__levee{transform:translateX(calc(var(--d)/2*var(--x)*.05))}.part--rive .part__pastille{left:calc(50% + var(--x)*39.800%);top:calc(100% - var(--y)*94%)}.pied p{font-size:min(3.7vw,16px)}.pied .pied__credit{font-size:min(3.1vw,12.5px)}.pied__carton{padding-bottom:var(--onglets)}}
 /* le fil de fromage : en haut sur un fond clair ; en bas, aligné au texte, sur les zones sombres (sur une photo de pizza, il se perdrait) */
 .fromage{position:fixed;z-index:40;top:calc(var(--bandeau) + 14px);left:50%;width:min(340px,58vw);aspect-ratio:1500/406;transform:translateX(calc(-50% - 14px));pointer-events:none;opacity:0;transition:opacity .35s}.fromage.la{opacity:1;transition:none}
 .fromage--clair{top:auto;bottom:2.5vh;left:var(--x);transform:none}
