@@ -45,7 +45,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 /* La flèche de CIS partout, sur un lien comme sur un texte ; la main serrée seulement pendant qu'on fait glisser
-   (outils/3DWEB/recettes/curseur.md, moteurs/main-qui-glisse.js). */
+   (outils/studio-web/identite/curseur/README.md, outils/studio-web/identite/curseur/main-qui-glisse.js). */
 a,
 button,
 input,
@@ -338,6 +338,7 @@ em {
 .depart__cote b,
 .roue__nom b,
 .roue__prix b,
+.envie__elue b,
 .ruban span,
 .offres p,
 .plat h3,
@@ -361,6 +362,7 @@ em {
 .prix dt,
 .roue__prix span,
 .roue__nom span,
+.envie__elue span,
 .heros__adresse,
 .venir dt,
 .venir dd + dd,
@@ -378,6 +380,7 @@ em {
 .prix dt,
 .roue__prix span,
 .roue__nom span,
+.envie__elue span,
 .heros__adresse,
 .venir dt,
 .venir dd + dd,
@@ -1033,7 +1036,7 @@ h1, h2, h3 { margin: 0; font: 400 var(--mc-titre)/1.1 var(--geant); text-transfo
 .dit { position: fixed; inset: auto auto calc(118px + env(safe-area-inset-bottom)) 50%; translate: -50% 0; margin: 0; border: 0; width: max-content; max-width: min(92vw, 560px); padding: 14px 22px; border-radius: var(--r-carte); background: var(--dit); color: #fff; font: 600 var(--mc-lire)/1.4 var(--lit); text-align: center; white-space: pre-line; visibility: hidden; opacity: 0; transform: translateY(20px); transition: opacity 0.25s, transform 0.3s var(--ressort), visibility 0s 0.3s; }
 .dit.la { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
 .dit--rate { background: var(--rouge); }
-/* la flèche de la souris : celle du restaurant (bati.json, « pays » ; ../../../outils/curseur.py), la même sur un bouton ; la main pendant qu'on fait glisser (photo/studio.js) */
+/* la flèche de la souris : celle du restaurant (bati.json, « pays » ; ../../../../../studio-web/identite/curseur/curseur.py), la même sur un bouton ; la main pendant qu'on fait glisser (photo/studio.js) */
 :root { cursor: var(--cc-curseur, auto); }
 :root.glisse, :root.glisse * { cursor: var(--cc-curseur-main, grabbing); }
 :is(button, a, label, .bascule, .bascule input) { cursor: inherit; }
