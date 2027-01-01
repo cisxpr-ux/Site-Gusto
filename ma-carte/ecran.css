@@ -400,7 +400,8 @@ em {
 .fait,
 .gouts span,
 .depart__cote p,
-.plat__p small {
+.plat__p small,
+.envie__prix small {
   font: 400 var(--info)/1.5 var(--main);
   letter-spacing: 0;
   white-space: nowrap;
