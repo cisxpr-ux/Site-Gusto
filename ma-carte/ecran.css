@@ -12,15 +12,17 @@
    Deux tailles de bouton (--principal, --second), deux écarts (--serre : dans un groupe ; --air : entre deux
    groupes), une marge de côté (--x), une marge de zone (--zone : la matière de la lisière y tient) */
 :root {
-  --titre: clamp(60px, min(6.2vw, 12.4vh), 120px);
-  --sous: clamp(28px, 2.4vw, 44px);
-  --mot: clamp(20px, 1.5vw, 27px);
-  --texte: clamp(17px, 1.25vw, 20px);
-  --info: clamp(18px, 1.4vw, 24px);
-  --principal: clamp(58px, 4.2vw, 76px);
-  --second: clamp(50px, 3.5vw, 64px);
-  --serre: 12px;
-  --air: 32px;
+  /* au-delà d'un écran de 1920 × 1000, tout grandit du même pas : rien ne rapetisse sur un grand écran */
+  --px: max(1px, min(100vw / 1920, 100vh / 1000));
+  --titre: clamp(60px, min(6.2vw, 12.4vh), calc(120 * var(--px)));
+  --sous: clamp(28px, 2.4vw, calc(44 * var(--px)));
+  --mot: clamp(20px, 1.5vw, calc(27 * var(--px)));
+  --texte: clamp(17px, 1.25vw, calc(20 * var(--px)));
+  --info: clamp(18px, 1.4vw, calc(24 * var(--px)));
+  --principal: clamp(58px, 4.2vw, calc(76 * var(--px)));
+  --second: clamp(50px, 3.5vw, calc(64 * var(--px)));
+  --serre: calc(12 * var(--px));
+  --air: calc(32 * var(--px));
   --zone: calc(7vh + 8vw);
   --rouge: #d3161f;
   --jaune: #ffc22e;
@@ -28,16 +30,29 @@
   --brun: #1b0e0a;
   --cuit: #2a1712;
   --vert: #1f7a45;
-  --x: clamp(20px, 5.2vw, 92px);
-  --r: 26px;
+  --x: clamp(20px, 5.2vw, calc(92 * var(--px)));
+  --r: calc(26 * var(--px));
   --bandeau: 28px;
   --onglets: 0px;
-  --pelle: 112px;
+  --pelle: calc(112 * var(--px));
   --rond: 0px;
   --h: calc(100svh - var(--bandeau) - var(--onglets));
   --geant: Caprasimo, Georgia, serif;
   --main: Pacifico, cursive;
   --lit: Bricolage, system-ui, sans-serif;
+}
+/* Trois écrans, les mêmes partout, ici et dans ecran (noyau.js) : le téléphone (760 px et moins), la tablette tenue
+   droite (plus haute que large), et tout le reste, couché. Droite, elle a de la hauteur : les lettres grandissent. */
+@media (min-width: 761px) and (max-aspect-ratio: 9/10) {
+  :root {
+    --titre: clamp(60px, 8.2vw, 120px);
+    --sous: clamp(28px, 3.7vw, 48px);
+    --mot: clamp(20px, 2.5vw, 30px);
+    --texte: clamp(18px, 2.2vw, 26px);
+    --info: clamp(18px, 2.2vw, 26px);
+    --principal: clamp(58px, 7vw, 84px);
+    --second: clamp(50px, 6vw, 72px);
+  }
 }
 * {
   box-sizing: border-box;
