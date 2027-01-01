@@ -338,7 +338,7 @@ em {
 .depart__cote b,
 .roue__nom b,
 .roue__prix b,
-.envie__elue b,
+.indecis h3,
 .ruban span,
 .offres p,
 .plat h3,
@@ -362,6 +362,8 @@ em {
 .prix dt,
 .roue__prix span,
 .roue__nom span,
+.indecis p,
+.indecis small,
 .heros__adresse,
 .venir dt,
 .venir dd + dd,
@@ -379,6 +381,8 @@ em {
 .prix dt,
 .roue__prix span,
 .roue__nom span,
+.indecis p,
+.indecis small,
 .heros__adresse,
 .venir dt,
 .venir dd + dd,
@@ -396,10 +400,10 @@ em {
 }
 /* le nom d'une petite chose, et l'offre qu'on crie */
 .fait,
+.choix button,
 .gouts span,
 .depart__cote p,
-.plat__p small,
-.envie__prix small {
+.plat__p small {
   font: 400 var(--info)/1.5 var(--main);
   letter-spacing: 0;
   white-space: nowrap;
