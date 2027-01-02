@@ -44,8 +44,9 @@
   --lit: Bricolage, system-ui, sans-serif;
 }
 /* Trois écrans, les mêmes partout, ici et dans ecran (noyau.js) : le téléphone tenu droit (760 px et moins, et
-   plus haut que large), la tablette tenue droite, et tout le reste, couché. Une petite fenêtre large est couchée, jamais un
-   téléphone. Droite, la tablette a de la hauteur : les lettres grandissent. */
+   plus haut que large), la tablette tenue droite, et tout le reste, couché.
+   Une petite fenêtre large est couchée, jamais un téléphone.
+   Droite, la tablette a de la hauteur : les lettres grandissent. */
 @media (min-width: 761px) and (max-aspect-ratio: 9/10) {
   :root {
     --titre: clamp(60px, 8.2vw, 120px);
