@@ -31,6 +31,8 @@
   --cuit: #2a1712;
   --vert: #1f7a45;
   --x: clamp(20px, 5.2vw, calc(92 * var(--px)));
+  /* le logo et sa coulée ; le titre de l'accueil se pose dessous */
+  --sauce: clamp(430px, 33vw, calc(640 * var(--px)));
   --r: calc(26 * var(--px));
   --bandeau: 28px;
   --onglets: 0px;
@@ -41,8 +43,9 @@
   --main: Pacifico, cursive;
   --lit: Bricolage, system-ui, sans-serif;
 }
-/* Trois écrans, les mêmes partout, ici et dans ecran (noyau.js) : le téléphone (760 px et moins), la tablette tenue
-   droite (plus haute que large), et tout le reste, couché. Droite, elle a de la hauteur : les lettres grandissent. */
+/* Trois écrans, les mêmes partout, ici et dans ecran (noyau.js) : le téléphone tenu droit (760 px et moins, et
+   plus haut que large), la tablette tenue droite, et tout le reste, couché. Une petite fenêtre large est couchée, jamais un
+   téléphone. Droite, la tablette a de la hauteur : les lettres grandissent. */
 @media (min-width: 761px) and (max-aspect-ratio: 9/10) {
   :root {
     --titre: clamp(60px, 8.2vw, 120px);
@@ -52,6 +55,27 @@
     --info: clamp(18px, 2.2vw, 26px);
     --principal: clamp(58px, 7vw, 84px);
     --second: clamp(50px, 6vw, 72px);
+  }
+}
+/* couché et étroit : deux colonnes doivent tenir côte à côte */
+@media (max-width: 1000px) and (min-aspect-ratio: 1001/1000) {
+  :root {
+    --titre: clamp(36px, 7.6vw, 64px);
+    --sous: clamp(19px, 3vw, 28px);
+  }
+}
+/* couché et bas (un téléphone couché, une fenêtre écrasée) : tout suit la hauteur */
+@media (max-height: 560px) and (min-aspect-ratio: 1001/1000) {
+  :root {
+    --px: max(0.5px, 100vh / 720);
+    --titre: clamp(36px, min(12.4vh, 7.6vw), 64px);
+    --sous: clamp(19px, min(5.2vh, 3vw), 28px);
+    --mot: clamp(15px, 3.7vh, 20px);
+    --texte: clamp(14px, 3.3vh, 17px);
+    --info: clamp(15px, 3.5vh, 18px);
+    --principal: clamp(42px, 10.5vh, 58px);
+    --second: clamp(38px, 9.2vh, 50px);
+    --sauce: clamp(190px, 60vh, 430px);
   }
 }
 * {
@@ -332,7 +356,7 @@ em {
   margin-top: var(--air);
 }
 /* deux boutons vont toujours ensemble : au téléphone, une seule ligne, d'un bord à l'autre */
-@media (max-width: 760px) {
+@media (max-width: 760px) and (max-aspect-ratio: 1/1) {
   .rang--duo {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -540,7 +564,7 @@ em {
   width: 50%;
   fill: #fff3e8;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px) and (max-aspect-ratio: 1/1) {
   :root {
     --titre: min(10.6vw, 60px);
     --sous: min(7.2vw, 30px);
@@ -883,7 +907,7 @@ em {
     font-size: 16px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px) and (max-aspect-ratio: 1/1) {
   .feuille {
     --bord: 20px;
     --o: 52px;
@@ -933,7 +957,7 @@ em {
     padding: 12px 0 18px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px) and (max-aspect-ratio: 1/1) {
   .feuille--posts {
     --bord: 16px;
     padding: 0;
